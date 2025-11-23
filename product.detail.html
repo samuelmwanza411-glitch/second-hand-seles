@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Second Hand Sale</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-shopping-bag"></i> Second Hand Sale</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="login.html" id="loginLink">Login</a></li>
+                        <li><a href="signup.html" id="signupLink">Signup</a></li>
+                        <li><a href="admin/login.html">Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <div id="productDetailContainer" class="product-detail-container">
+                <!-- Product details will be loaded here by JavaScript -->
+            </div>
+            
+            <div id="paymentSection" style="display: none; margin-top: 2rem;">
+                <div class="payment-info" style="background: #e3f2fd; padding: 2rem; border-radius: 15px; text-align: center;">
+                    <h3><i class="fas fa-credit-card"></i> Payment Required</h3>
+                    <p>To purchase this product, please pay the listing fee of <strong>KES 150</strong> to:</p>
+                    <div style="background: white; padding: 1.5rem; border-radius: 10px; margin: 1rem 0;">
+                        <p><strong>Bank Account:</strong> 082000038456</p>
+                        <p><strong>Paybill Number:</strong> 222111</p>
+                        <p><strong>Amount:</strong> KES 150</p>
+                    </div>
+                    <p>After payment, contact the seller to complete your purchase.</p>
+                    <button onclick="confirmPayment()" class="auth-button" style="max-width: 300px; margin: 1rem auto;">
+                        <i class="fas fa-check"></i> I Have Made Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Second Hand Sale</h3>
+                    <p>Your trusted marketplace for buying and selling second-hand items safely and conveniently.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="signup.html">Sign Up</a></li>
+                        <li><a href="admin/login.html">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@secondhandsale.com</p>
+                    <p>Phone: +254 700 000 000</p>
+                    <p>Payment: Bank Account 082000038456, Paybill 222111</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Second Hand Sale. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductDetails();
+            initializeEventListeners();
+            checkUserSession();
+        });
+        
+        function loadProductDetails() {
+            const productId = localStorage.getItem('currentProductId');
+            
+            if (!productId) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const product = getProductById(productId);
+            
+            if (!product) {
+                document.getElementById('productDetailContainer').innerHTML = 
+                    '<div style="text-align: center; padding: 2rem;"><h2>Product Not Found</h2><p>The product you are looking for does not exist.</p><a href="index.html" class="auth-button">Back to Home</a></div>';
+                return;
+            }
+            
+            displayProductDetails(product);
+        }
+        
+        function displayProductDetails(product) {
+            const container = document.getElementById('productDetailContainer');
+            
+            container.innerHTML = `
+                <div class="product-images">
+                    <img src="${product.image}" alt="${product.title}" class="main-image" id="mainImage">
+                    <div class="thumbnail-images">
+                        <img src="${product.image}" alt="${product.title}" class="thumbnail active" onclick="changeImage('${product.image}', this)">
+                    </div>
+                </div>
+                
+                <div class="product-details">
+                    <h1 class="product-title">${product.title}</h1>
+                    <p class="product-price">KES ${product.price.toLocaleString()}</p>
+                    <span class="product-category">${product.category}</span>
+                    <p class="product-description">${product.description}</p>
+                    
+                    <div class="product-specs">
+                        <h3>Specifications</h3>
+                        <p><strong>Location:</strong> ${product.location}</p>
+                        <p><strong>Posted:</strong> ${formatDate(product.date)}</p>
+                        <p><strong>Category:</strong> ${product.category}</p>
+                    </div>
+                    
+                    <div class="seller-info">
+                        <div class="seller-avatar">${product.seller.charAt(0).toUpperCase()}</div>
+                        <div>
+                            <h4>${product.seller}</h4>
+                            <p>Verified Seller</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-buttons">
+                        <button onclick="showPaymentInfo()" class="contact-button primary-button">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </button>
+                        <button onclick="contactSeller(${product.id})" class="contact-button secondary-button">
+                            <i class="fas fa-phone"></i> Contact Seller
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function changeImage(imageSrc, thumbnail) {
+            document.getElementById('mainImage').src = imageSrc;
+            
+            // Remove active class from all thumbnails
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            
+            // Add active class to clicked thumbnail
+            thumbnail.classList.add('active');
+        }
+        
+        function showPaymentInfo() {
+            document.getElementById('paymentSection').style.display = 'block';
+            document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function confirmPayment() {
+            if (confirm('Thank you for your payment! You can now contact the seller to complete your purchase.')) {
+                // In a real application, this would verify the payment
+                alert('Payment confirmed! Please contact the seller to arrange delivery/pickup.');
+                document.getElementById('paymentSection').style.display = 'none';
+            }
+        }
+        
+        function initializeEventListeners() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+            const navUl = document.querySelector('.nav ul');
+            
+            if (mobileMenuToggle && navUl) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    navUl.classList.toggle('active');
+                });
+            }
+        }
+        
+        function checkUserSession() {
+            const user = localStorage.getItem('currentUser');
+            const loginLink = document.getElementById('loginLink');
+            const signupLink = document.getElementById('signupLink');
+            
+            if (user) {
+                // User is logged in
+                if (loginLink) loginLink.textContent = 'Logout';
+                if (loginLink) loginLink.href = '#';
+                if (signupLink) signupLink.style.display = 'none';
+                
+                // Add logout functionality
+                if (loginLink) {
+                    loginLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        localStorage.removeItem('currentUser');
+                        window.location.href = 'index.html';
+                    });
+                }
+            }
+        }
+        
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+    </script>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

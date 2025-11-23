@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Hand Sale - Buy & Sell Used Items</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-shopping-bag"></i> Second Hand Sale</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="login.html" id="loginLink">Login</a></li>
+                        <li><a href="signup.html" id="signupLink">Signup</a></li>
+                        <li><a href="admin/login.html" id="adminLink">Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <h2>Find Amazing Deals on Second Hand Items</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for products...">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="books">Books</option>
+                        <option value="vehicles">Vehicles</option>
+                        <option value="phones">Phones & Accessories</option>
+                    </select>
+                    <button onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterByCategory('electronics')">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Electronics</h3>
+                    <p>Computers, TVs, gadgets</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('furniture')">
+                    <i class="fas fa-couch"></i>
+                    <h3>Furniture</h3>
+                    <p>Sofas, tables, chairs</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('clothing')">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Clothing</h3>
+                    <p>Fashion, shoes, accessories</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('books')">
+                    <i class="fas fa-book"></i>
+                    <h3>Books</h3>
+                    <p>Textbooks, novels, magazines</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('vehicles')">
+                    <i class="fas fa-car"></i>
+                    <h3>Vehicles</h3>
+                    <p>Cars, bikes, motorcycles</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('phones')">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Phones</h3>
+                    <p>Smartphones, accessories</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            <div class="load-more">
+                <button onclick="loadMoreProducts()">Load More Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Second Hand Sale</h3>
+                    <p>Your trusted marketplace for buying and selling second-hand items safely and conveniently.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="signup.html">Sign Up</a></li>
+                        <li><a href="admin/login.html">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@secondhandsale.com</p>
+                    <p>Phone: +254 700 000 000</p>
+                    <p>Payment: Bank Account 082000038456, Paybill 222111</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Second Hand Sale. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

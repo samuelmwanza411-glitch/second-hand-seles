@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - Second Hand Sale</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <h1>Second Hand Sale - Functionality Test</h1>
+    
+    <div class="test-section">
+        <h2>Website Links</h2>
+        <p><a href="index.html">🏠 Homepage</a></p>
+        <p><a href="login.html">🔐 Login Page</a></p>
+        <p><a href="signup.html">📝 Signup Page</a></p>
+        <p><a href="product-detail.html">📦 Product Detail Page</a></p>
+        <p><a href="admin/login.html">👨‍💼 Admin Login</a></p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Features Implemented</h2>
+        <ul>
+            <li class="success">✅ Responsive Design for all devices</li>
+            <li class="success">✅ Product Listing with Categories</li>
+            <li class="success">✅ Search and Filter Functionality</li>
+            <li class="success">✅ User Registration and Login System</li>
+            <li class="success">✅ Product Detail Pages</li>
+            <li class="success">✅ Admin Dashboard with Management</li>
+            <li class="success">✅ Payment System (KES 150 fee)</li>
+            <li class="success">✅ Bank Account: 082000038456</li>
+            <li class="success">✅ Paybill: 222111</li>
+            <li class="success">✅ LocalStorage for Data Persistence</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>Admin Credentials</h2>
+        <p><strong>Email:</strong> admin@secondhandsale.com</p>
+        <p><strong>Password:</strong> samirleon248324</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Payment Instructions</h2>
+        <p>All sellers need to pay KES 150 to list products:</p>
+        <p><strong>Bank Account:</strong> 082000038456</p>
+        <p><strong>Paybill Number:</strong> 222111</p>
+        <p><strong>Amount:</strong> KES 150 per product listing</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test Data</h2>
+        <p>The website comes pre-loaded with 9 sample products across different categories:</p>
+        <ul>
+            <li>iPhone 12 Pro Max - KES 45,000</li>
+            <li>Samsung 55 inch Smart TV - KES 35,000</li>
+            <li>Office Desk Chair - KES 8,000</li>
+            <li>Nike Air Max 270 - KES 5,500</li>
+            <li>MacBook Pro 2019 - KES 85,000</li>
+            <li>Toyota Corolla 2018 - KES 950,000</li>
+            <li>Programming Books Collection - KES 3,500</li>
+            <li>Sony PlayStation 5 - KES 45,000</li>
+            <li>Dining Table Set - KES 25,000</li>
+        </ul>
+    </div>
+    
+    <button onclick="testLocalStorage()" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">
+        Test LocalStorage
+    </button>
+    
+    <div id="testResult" style="margin-top: 20px; padding: 10px; border-radius: 5px;"></div>
+    
+    <script src="js/main.js"></script>
+    <script>
+        function testLocalStorage() {
+            const resultDiv = document.getElementById('testResult');
+            
+            try {
+                // Test localStorage availability
+                localStorage.setItem('test', 'working');
+                localStorage.removeItem('test');
+                
+                // Check if products exist
+                const products = localStorage.getItem('products');
+                const users = localStorage.getItem('users');
+                
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h3>✅ LocalStorage Test Passed!</h3>
+                        <p>Products loaded: ${products ? JSON.parse(products).length : 0}</p>
+                        <p>Users registered: ${users ? JSON.parse(users).length : 0}</p>
+                    </div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h3>❌ LocalStorage Test Failed!</h3>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
